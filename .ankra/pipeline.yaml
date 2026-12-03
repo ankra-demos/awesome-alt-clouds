@@ -32,8 +32,8 @@ stages:
     kind: "checkout"
   - name: "site"
     kind: "run"
-    image: "node:22"
-    run: "corepack enable && pnpm install --frozen-lockfile && pnpm run build"
+    image: "node:26"
+    run: "mkdir -p /workspace/.home && export HOME=/workspace/.home npm_config_cache=/workspace/.npm-cache && npx -y pnpm@12.23.0 install --frozen-lockfile && npx -y pnpm@12.23.0 run build"
     needs:
       - "checkout"
   - name: "build"
